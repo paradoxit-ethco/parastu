@@ -1,0 +1,21 @@
+# ToDo
+
+- [x] Browse and start demo lessons or provide a custom topic.
+  - The app offers multiple preloaded sample lessons.
+  - A learner can start a sample lesson or enter a topic of their own without Telegram credentials.
+  - Starting a lesson produces the teacher → critical student → learner challenge cycle in deterministic demo mode.
+- [x] Read the teacher-style lesson and critical student challenge.
+  - The app presents a clear explanation for the selected topic.
+  - It shows the student agent’s critical questions and a short challenge for the learner.
+- [x] Submit an answer and receive helpful feedback.
+  - A learner can submit a response to the active challenge.
+  - The app returns demo feedback identifying a useful next improvement step.
+- [x] View, retain, and reset the current browser-based lesson session.
+  - The app displays current lesson status and the active topic/challenge.
+  - The browser session retains its demo lesson state across reloads.
+  - The learner can reset the session and begin again.
+- [x] Use Parastu comfortably on desktop and mobile screens.
+  - The learning flow, topic controls, lesson, challenge, and answer form remain legible and usable at narrow mobile widths as well as desktop widths.
+- [ ] Publish the requested public artifacts.
+  - Push the finished `parastu` project to a public GitHub repository named `parastu` under the connected account.
+  - Publish the web app and provide its public URL after successful publication.
