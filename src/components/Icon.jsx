@@ -1,7 +1,7 @@
 import {
   Activity, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown,
   ChevronRight, CircleHelp, Clock3, Compass, GraduationCap, Lightbulb,
-  MessageCircle, Plus, RotateCcw, Search, Send, Sparkles, Target, X, Zap
+  LogOut, MessageCircle, Moon, Plus, RotateCcw, Search, Send, Sparkles, Sun, Target, X, Zap
 } from 'lucide-react';
 
 const icons = {
@@ -18,11 +18,14 @@ const icons = {
   graduation: GraduationCap,
   idea: Lightbulb,
   message: MessageCircle,
+  logout: LogOut,
+  moon: Moon,
   plus: Plus,
   reset: RotateCcw,
   search: Search,
   send: Send,
   sparkles: Sparkles,
+  sun: Sun,
   target: Target,
   close: X,
   zap: Zap

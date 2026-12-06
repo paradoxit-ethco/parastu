@@ -6,7 +6,9 @@ Parastu is a small learning studio adapted from [ethcocoder/parastu](https://git
 
 A lesson has three voices. The **teacher** gives a clear explanation and example. The **student** asks critical questions and proposes a short challenge. The **learner** writes an answer and gets practical feedback. Start from one of the seeded science, technology, or money lessons, or type a topic of your own.
 
-The web app runs in deterministic demo mode without Telegram credentials or an LLM API key. Topic, answer, and progress state are stored locally in the browser. No account is required, and demo answers are not sent to a server. Use **Reset** to clear the browser session.
+The web app runs in deterministic demo mode without Telegram credentials or an LLM API key. Topic, answer, progress, and best practice scores are stored locally in the browser. A written answer starts at 40 points, then earns 15 points each for a developed explanation (at least eight words), a concrete example, visible reasoning, and a limitation or assumption, up to 100. Only the best score for each topic contributes to the total, so retries cannot duplicate points; a new personal best adds only the difference. The progress page shows the accumulated points.
+
+No account is required, and demo answers are not sent to a server. The light/dark preference is saved separately from practice data. **Reset** clears the learning session; **Sign out** asks for confirmation, clears this browser’s saved answers, history, and scores, and returns to the empty guest workspace while preserving the appearance preference. This is a local demo control, not real or secure account authentication.
 
 ## Run the web app
 

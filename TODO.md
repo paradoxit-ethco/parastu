@@ -16,6 +16,17 @@
   - The learner can reset the session and begin again.
 - [x] Use Parastu comfortably on desktop and mobile screens.
   - The learning flow, topic controls, lesson, challenge, and answer form remain legible and usable at narrow mobile widths as well as desktop widths.
+- [x] Track custom practice scores in the website.
+  - Score submitted answers deterministically using clear practice criteria and show the result with answer feedback.
+  - Retain practice points and a best score per topic in this browser across reloads; repeating a topic must not award duplicate points, while improving its best score may add only the difference.
+  - Show the accumulated points and score history summary in the progress view.
+- [x] Switch the website between light and dark appearance.
+  - Provide an accessible light/dark toggle that applies across the website.
+  - Persist the selected appearance in this browser, independent of clearing the learning session.
+- [x] Add a truthful local sign-out control to the website.
+  - Provide a sign-out action with a confirmation that explains the demo has no real account authentication.
+  - Signing out clears saved browser-local learning answers, history, and scores and returns to an empty guest workspace; it does not claim to revoke credentials or provide secure account logout.
+  - Keep the separately saved appearance preference when signing out.
 - [ ] Publish the requested public artifacts.
-  - Push the finished `parastu` project to a public GitHub repository named `parastu` under the connected account.
-  - Publish the web app and provide its public URL after successful publication.
+  - Push the finished `parastu` project to the public GitHub repository `https://github.com/paradoxit-ethco/parastu`.
+  - Publish the web app and provide its URL after successful publication; make its visibility public through the supported publication flow so anyone with the link can test it.

@@ -1,4 +1,7 @@
+import { normalizeScoreLedger } from './scoring.js';
+
 const STORAGE_KEY = 'parastu-learning-session-v1';
+const THEME_KEY = 'parastu-appearance-v1';
 
 export function loadSession() {
   try {
@@ -10,7 +13,8 @@ export function loadSession() {
       currentLesson: parsed.currentLesson ?? null,
       startedTopics: Array.isArray(parsed.startedTopics) ? parsed.startedTopics : [],
       completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
-      history: Array.isArray(parsed.history) ? parsed.history : []
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      scoreLedger: normalizeScoreLedger(parsed.scoreLedger)
     };
   } catch {
     return null;
@@ -30,5 +34,24 @@ export function clearSavedSession() {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Reset should still update the in-memory state if storage is unavailable.
+  }
+}
+
+export function loadTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+export function saveTheme(theme) {
+  if (theme !== 'light' && theme !== 'dark') return;
+  try {
+    window.localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // The theme toggle remains usable for the current page if storage is unavailable.
   }
 }

@@ -33,18 +33,29 @@ export function makeLesson(rawTopic) {
   };
 }
 
+export function scorePracticeAnswer(rawAnswer) {
+  const answer = String(rawAnswer ?? '').trim();
+  const words = answer.split(/\s+/).filter(Boolean);
+  const includesExample = /\b(example|for instance|such as|imagine|like)\b/i.test(answer);
+  const mentionsReasoning = /\b(because|therefore|so that|which means|since)\b/i.test(answer);
+  const mentionsBoundary = /\b(but|however|except|unless|limit|assumption|edge case|might not)\b/i.test(answer);
+  return 40 + (words.length >= 8 ? 15 : 0) + (includesExample ? 15 : 0) + (mentionsReasoning ? 15 : 0) + (mentionsBoundary ? 15 : 0);
+}
+
 export function evaluateAnswer(rawAnswer) {
   const answer = String(rawAnswer ?? '').trim();
   const words = answer.split(/\s+/).filter(Boolean);
   const includesExample = /\b(example|for instance|such as|imagine|like)\b/i.test(answer);
   const mentionsReasoning = /\b(because|therefore|so that|which means|since)\b/i.test(answer);
   const mentionsBoundary = /\b(but|however|except|unless|limit|assumption|edge case|might not)\b/i.test(answer);
+  const score = scorePracticeAnswer(answer);
 
   if (words.length < 8) {
     return {
       title: 'A clear start',
       summary: 'You have the seed of an explanation. Give the idea a little more room so someone else can follow your reasoning.',
-      nextStep: 'Add one concrete example, then say why it supports your explanation.'
+      nextStep: 'Add one concrete example, then say why it supports your explanation.',
+      score
     };
   }
 
@@ -60,6 +71,7 @@ export function evaluateAnswer(rawAnswer) {
       : 'You have started to put the concept into your own words. That is the right first move for checking understanding.',
     nextStep: includesExample && mentionsBoundary
       ? 'Try compressing your answer into one sentence, then add the one exception that matters most.'
-      : 'Strengthen this by adding a concrete example and naming one assumption or edge case.'
+      : 'Strengthen this by adding a concrete example and naming one assumption or edge case.',
+    score
   };
 }
